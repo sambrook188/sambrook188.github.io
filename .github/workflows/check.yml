@@ -1,0 +1,22 @@
+name: 检查主页
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: 查找没换掉的占位文字
+        run: |
+          if grep -nF -e '【' -e '】' index.html; then
+            echo "还有占位文字没换掉，见上面的行号"
+            exit 1
+          fi
+          echo "检查通过"
